@@ -1,0 +1,1 @@
+page for basic network lobby example.
