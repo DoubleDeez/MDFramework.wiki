@@ -1,1 +1,3 @@
-page for basic network lobby example.
+The basic network lobby example is intended to show exactly how to create UI for hosting / joining games. It also contains a very basic UI for player synchronization when a player joins the game.
+
+This example is the base for all other examples and is intended to be used as a quick start to get your network game going. You can either copy the entire node tree into your scene or simply duplicate the scene to use as a base for your menu.
