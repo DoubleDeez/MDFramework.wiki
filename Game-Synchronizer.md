@@ -115,7 +115,7 @@ Player ping is calculated as an average over the last X ping results. This value
 
 If this is set the GameSynchronizer will continuously ping other players during gameplay to get updated ping values. This is required for the [GameClock](/DoubleDeez/MDFramework/wiki/GameClock) to function properly.
 
-##GetInitialMeasurementCount()
+## GetInitialMeasurementCount()
 **(Default: 20)**
 
 This decides how many times we go back and forth to establish the OS.GetTicksMsec offset for each client. 20 seems to be a decent amount of times to get a fairly accurate value. Lowering this value will mean less accurate synching between clients. Increasing this value too much will mean longer initial synchronization as the game will not unpause until a minimum amount of measurements have been made.
