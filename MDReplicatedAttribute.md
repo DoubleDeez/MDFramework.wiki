@@ -64,20 +64,20 @@ public class Player : KinematicBody2D
     [MDReplicated(MDReliability.Unreliable, MDReplicatedType.Interval)]
     [MDReplicatedSetting(MDClockedReplicatedMember.Settings.OnValueChangedEvent, nameof(OnPositionChanged))]
     protected Vector2 NetworkedPosition;
-}
 
-protected void OnPositionChanged()
-{
-    // This will only be triggered on remote clients, no need to check if we are on a remote client
-    Position = NetworkedPosition;
-}
-
-public override void _PhysicsProcess(float delta)
-{
-    if (IsLocalPlayer)
+    protected void OnPositionChanged()
     {
-        // TODO: Movement code here
-        NetworkedPosition = Position;
+        // This will only be triggered on remote clients, no need to check if we are on a remote client
+        Position = NetworkedPosition;
+    }
+
+    public override void _PhysicsProcess(float delta)
+    {
+        if (IsLocalPlayer)
+        {
+            // TODO: Movement code here
+            NetworkedPosition = Position;
+        }
     }
 }
 ```
