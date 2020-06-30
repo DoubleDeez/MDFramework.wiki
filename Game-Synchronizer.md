@@ -83,7 +83,7 @@ This code sets a start time to some time in the future to be executed at almost 
 ***
 
 # Configuration
-The configuration methods are virtual methods that you can override in your own implementation of the MDGameSynchronizer. To make the framework load your custom class you will also need to override _GetGameSynchronizerType()_ in [MDGameInstance](/DoubleDeez/MDFramework/wiki/GameInstance)
+The configuration methods are virtual methods that you can override in your own implementation of the MDGameSynchronizer. To make the framework load your custom class you will also need to override _GetGameSynchronizerType()_ in [MDGameInstance](/DoubleDeez/MDFramework/wiki/Game-Instance)
 
 ## IsPauseOnJoin()
 **(Default: True)**
