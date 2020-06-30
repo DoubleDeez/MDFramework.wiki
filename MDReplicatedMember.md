@@ -3,7 +3,7 @@ The **MDReplicatedMember** is the base class used by the [MDReplicator](https://
 
 ## MDClockedReplicatedMember
 
-The **MDClockedReplicatedMember** inherits from **MDReplicatedMember** and has been extended to support usage of the [GameClock](/DoubleDeez/MDFramework/wiki/GameClock) for replication. By default the framework will use [GameClock](/DoubleDeez/MDFramework/wiki/GameClock) implementations of the **MDReplicatedMember** if the [GameClock](/DoubleDeez/MDFramework/wiki/GameClock) is active. If you wish to override this behaviour you can find an example of how to do that on th [Replicated Attribute](/DoubleDeez/MDFramework/wiki/MDReplicatedAttribute) page.
+The **MDClockedReplicatedMember** inherits from **MDReplicatedMember** and has been extended to support usage of the [GameClock](/DoubleDeez/MDFramework/wiki/GameClock) for replication. By default the framework will use [GameClock](/DoubleDeez/MDFramework/wiki/GameClock) implementations of the **MDReplicatedMember** if the [GameClock](/DoubleDeez/MDFramework/wiki/GameClock) is active. If you wish to override this behaviour you can find an example of how to do that on the [Replicated Attribute](/DoubleDeez/MDFramework/wiki/MDReplicatedAttribute) page.
 
 ## MDCRMInterpolatedVector2
 
