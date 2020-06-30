@@ -55,7 +55,7 @@ protected bool NetworkedBool;
 ```
 
 ## MDClockedReplicatedMember.Settings.OnValueChangedEvent
-This setting is only for clocked replicated members, it allows you to set a callback that will trigger on remote clients when the given value is changed. This allows you to do something like the code below.
+This setting is only for clocked replicated members, it allows you to set a callback that will **trigger on remote clients only** when the given value is changed. This allows you to do something like the code below.
 
 ```csharp
 [MDAutoRegister]
