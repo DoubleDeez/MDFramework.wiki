@@ -23,6 +23,6 @@ If you wish to be notified on the client when a replicated value changes, use a 
     }
 ```
 
-See the [Automatic Registration](#automatic-registration) section for information on how these are populated and how you can configure that.
+See the [Automatic Registration](https://github.com/DoubleDeez/MDFramework/wiki/Automatic-Member-Replication) section for information on how these are populated and how you can configure that.
 
 **Note:** Changes in Collection types (Array, Dictionary) are currently undetected. You can mark them `[MDReplicated(RepType: MDReplicatedType.JoinInProgress)]` instead and call `Rset` when you make changes. [This issue](https://github.com/DoubleDeez/MDFramework/issues/23) is tracking a solution to this.
