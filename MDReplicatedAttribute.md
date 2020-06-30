@@ -1,4 +1,4 @@
-# MDReplicated
+# [MDReplicated] Attribute
 
 This attribute is the main tool that makes networking in the MDFramework super easy. To use this attribute you need to ensure that your class is tagged with the **[MDAutoRegister]** attribute. Secondly the class needs to be instanced at the same place in the node tree for all players, this means either create it in your scene from the start or use the very handy **this.SpawnNetworkNode(...)** from any node. Read more about spawning network nodes on the [GameSession](https://github.com/DoubleDeez/MDFramework/wiki/Game-Session) page.
 
