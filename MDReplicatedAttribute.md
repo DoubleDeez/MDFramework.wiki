@@ -1,0 +1,71 @@
+# MDReplicated
+
+This attribute is the main tool that makes networking in the MDFramework super easy. To use this attribute you need to ensure that your class is tagged with the **[MDAutoRegister]** attribute. Secondly the class needs to be instanced at the same place in the node tree for all players, this means either create it in your scene from the start or use the very handy **this.SpawnNetworkNode(...)** from any node. Read more about spawning network nodes on the [GameSession](https://github.com/DoubleDeez/MDFramework/wiki/Game-Session) page.
+
+## Basic Usage
+
+By default any standard type member tagged with [MDReplicated] will be replicated across the network. So for instance if you want to setup a networked Vector2 for position you can simply do something like this
+
+```csharp
+[MDAutoRegister]
+public class Player : KinematicBody2D
+{
+    [MDReplicated(MDReliability.Unreliable, MDReplicatedType.Interval)]
+    protected Vector2 NetworkedPosition;
+}
+```
+
+Now the networked position will be automatically be sent every interval (which can be adjusted in the [MDReplicator](https://github.com/DoubleDeez/MDFramework/wiki/MDReplicator)). By default if the [GameClock](https://github.com/DoubleDeez/MDFramework/wiki/GameClock) is active this will be an interpolated Vector2 that uses the [GameClock](https://github.com/DoubleDeez/MDFramework/wiki/GameClock).
+
+## Customization
+
+To customize your **[MDReplicated]** members you can use the **[MDReplicatedSetting]** attribute. This takes two parameters, a key and a value. Within the [MDReplicator](https://github.com/DoubleDeez/MDFramework/wiki/MDReplicator) and the various implementations of [MDReplicatedMember](https://github.com/DoubleDeez/MDFramework/wiki/MDReplicatedMember) you will find a enum called Settings. These are the supported settings that you may use. You can use the list below to see the currently supported settings.
+
+```csharp
+// Group for replicator to group by in case of interval (default: auto)
+[MDReplicatedSetting(MDReplicator.Settings.GroupName, "PlayerPositions")]
+
+// Process while paused (default: true)
+[MDReplicatedSetting(MDReplicator.Settings.ProcessWhilePaused, false)]
+
+// Allows to override the type of MDReplicatedMember we use, could be used to disable interpolation or for custom types
+[MDReplicatedSetting(MDReplicator.Settings.ReplicatedMemberType, nameof(MDReplicatedMember))]
+
+// A callback for whenever values are changed on remote clients (will not trigger on local client, only for clocked values)
+[MDReplicatedSetting(MDClockedReplicatedMember.Settings.OnValueChangedEvent, nameof(OnPositionChanged))]
+```
+
+## MDReplicator.Settings.ReplicatedMemberType
+This custom setting can be used to override which **MDReplicatedMember** implementation is used for this member. In particular this is useful for providing custom implementations if you want to replicate a custom type. Or to turn off features such as interpolation and prediction if you want to replicate a Vector2 without this feature enabled.
+
+## MDClockedReplicatedMember.Settings.OnValueChangedEvent
+This setting is only for clocked replicated members, it allows you to set a callback that will trigger on remote clients when the given value is changed. This allows you to do something like the code below.
+
+```csharp
+[MDAutoRegister]
+public class Player : KinematicBody2D
+{
+    [MDReplicated(MDReliability.Unreliable, MDReplicatedType.Interval)]
+    [MDReplicatedSetting(MDClockedReplicatedMember.Settings.OnValueChangedEvent, nameof(OnPositionChanged))]
+    protected Vector2 NetworkedPosition;
+}
+
+protected void OnPositionChanged()
+{
+    if (!IsLocalPlayer)
+    {
+        Position = NetworkedPosition;
+    }
+}
+
+public override void _PhysicsProcess(float delta)
+{
+    if (IsLocalPlayer)
+    {
+        // TODO: Movement code here
+        NetworkedPosition = Position;
+    }
+}
+```
+
+If the gameclock is active this would replicate the position over the network with automatic interpolation.
