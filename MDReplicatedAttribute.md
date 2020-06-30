@@ -36,7 +36,23 @@ To customize your **[MDReplicated]** members you can use the **[MDReplicatedSett
 ```
 
 ## MDReplicator.Settings.ReplicatedMemberType
-This custom setting can be used to override which **MDReplicatedMember** implementation is used for this member. In particular this is useful for providing custom implementations if you want to replicate a custom type. Or to turn off features such as interpolation and prediction if you want to replicate a Vector2 without this feature enabled.
+This custom setting can be used to override which **MDReplicatedMember** implementation is used for this member. In particular this is useful for providing custom implementations if you want to replicate a custom type or to turn off features such as the game clock or interpolation.
+
+For example if you want to replicate a Vector2 without using interpolation but with the GameClock you can set this to use the base **MDClockedReplicatedMember** implementation instead of the **MDCRMInterpolatedVector2** which the framework would use by default for Vector2.
+
+```csharp
+[MDReplicated(MDReliability.Unreliable, MDReplicatedType.Interval)]
+[MDReplicatedSetting(MDReplicator.Settings.ReplicatedMemberType, nameof(MDClockedReplicatedMember))]
+protected Vector2 NetworkedVector2;
+```
+
+If you have the gameclock active and want to turn it off for one specific member you can do this by using the default **MDReplicatedMember** implementation.
+
+```csharp
+[MDReplicated(MDReliability.Unreliable, MDReplicatedType.Interval)]
+[MDReplicatedSetting(MDReplicator.Settings.ReplicatedMemberType, nameof(MDReplicatedMember))]
+protected bool NetworkedBool;
+```
 
 ## MDClockedReplicatedMember.Settings.OnValueChangedEvent
 This setting is only for clocked replicated members, it allows you to set a callback that will trigger on remote clients when the given value is changed. This allows you to do something like the code below.
@@ -68,4 +84,4 @@ public override void _PhysicsProcess(float delta)
 }
 ```
 
-If the gameclock is active this would replicate the position over the network with automatic interpolation.
+If the gameclock is active this would replicate the position over the network with automatic interpolation. The non-clocked member solution to this would be to implement your replicated member as a property with a custom setter and call your method from the setter.
