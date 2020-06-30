@@ -10,6 +10,7 @@ Welcome to the MDFramework wiki!
 # Networking
 * The heart of the multiplayer part of the framework is the [Game Session](https://github.com/DoubleDeez/MDFramework/wiki/Game-Session).
 * Ensure your players are kept in-sync with the [Game Synchronizer](https://github.com/DoubleDeez/MDFramework/wiki/Game-Synchronizer).
+* Replicate members over the network with the [MDReplicated Attribute](https://github.com/DoubleDeez/MDFramework/wiki/MDReplicatedAttribute)
 
 # Interface
 _Coming Soon_
