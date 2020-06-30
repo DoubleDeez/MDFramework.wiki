@@ -15,7 +15,7 @@ public class Player : KinematicBody2D
 }
 ```
 
-Now the networked position will be automatically be sent every interval (which can be adjusted in the [MDReplicator](https://github.com/DoubleDeez/MDFramework/wiki/MDReplicator)). By default if the [GameClock](https://github.com/DoubleDeez/MDFramework/wiki/GameClock) is active this will be an interpolated Vector2 that uses the [GameClock](https://github.com/DoubleDeez/MDFramework/wiki/GameClock).
+Now the networked position will be automatically be sent every interval (which can be adjusted in the [MDReplicator](https://github.com/DoubleDeez/MDFramework/wiki/MDReplicator). By default if the [GameClock](https://github.com/DoubleDeez/MDFramework/wiki/GameClock) is active this will be an interpolated Vector2 that uses the [GameClock](https://github.com/DoubleDeez/MDFramework/wiki/GameClock).
 
 ## Customization
 
@@ -36,7 +36,7 @@ To customize your **[MDReplicated]** members you can use the **[MDReplicatedSett
 ```
 
 ## MDReplicator.Settings.ReplicatedMemberType
-This custom setting can be used to override which **MDReplicatedMember** implementation is used for this member. In particular this is useful for providing custom implementations if you want to replicate a custom type or to turn off features such as the game clock or interpolation.
+This custom setting can be used to override which **MDReplicatedMember** implementation is used for this member. In particular this is useful for providing custom implementations if you want to replicate a custom type or to turn off features such as the [GameClock](https://github.com/DoubleDeez/MDFramework/wiki/GameClock) or interpolation.
 
 For example if you want to replicate a Vector2 without using interpolation but with the GameClock you can set this to use the base **MDClockedReplicatedMember** implementation instead of the **MDCRMInterpolatedVector2** which the framework would use by default for Vector2. This could be useful in certain instances for instance in the example below the Vector2 is set to be sent only when changed and without interpolation since we override which **MDReplicatedMember** to use.
 
@@ -46,7 +46,7 @@ For example if you want to replicate a Vector2 without using interpolation but w
 protected Vector2 NetworkedVector2;
 ```
 
-If you have the gameclock active and want to turn it off for one specific member you can do this by using the default **MDReplicatedMember** implementation.
+If you have the [GameClock](https://github.com/DoubleDeez/MDFramework/wiki/GameClock) active and want to turn it off for one specific member you can do this by using the default **MDReplicatedMember** implementation.
 
 ```csharp
 [MDReplicated(MDReliability.Unreliable, MDReplicatedType.Interval)]
