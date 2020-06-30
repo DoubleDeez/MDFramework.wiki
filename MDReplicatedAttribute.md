@@ -4,7 +4,7 @@ This attribute is the main tool that makes networking in the MDFramework super e
 
 ## Basic Usage
 
-By default any standard type member tagged with [MDReplicated] will be replicated across the network. So for instance if you want to setup a networked Vector2 for position you can simply do something like this
+By default any standard type member tagged with **[MDReplicated]** will be replicated across the network. So for instance if you want to setup a networked Vector2 for position you can simply do something like this
 
 ```csharp
 [MDAutoRegister]
@@ -38,10 +38,10 @@ To customize your **[MDReplicated]** members you can use the **[MDReplicatedSett
 ## MDReplicator.Settings.ReplicatedMemberType
 This custom setting can be used to override which **MDReplicatedMember** implementation is used for this member. In particular this is useful for providing custom implementations if you want to replicate a custom type or to turn off features such as the game clock or interpolation.
 
-For example if you want to replicate a Vector2 without using interpolation but with the GameClock you can set this to use the base **MDClockedReplicatedMember** implementation instead of the **MDCRMInterpolatedVector2** which the framework would use by default for Vector2.
+For example if you want to replicate a Vector2 without using interpolation but with the GameClock you can set this to use the base **MDClockedReplicatedMember** implementation instead of the **MDCRMInterpolatedVector2** which the framework would use by default for Vector2. This could be useful in certain instances for instance in the example below the Vector2 is set to be sent only when changed and without interpolation since we override which **MDReplicatedMember** to use.
 
 ```csharp
-[MDReplicated(MDReliability.Unreliable, MDReplicatedType.Interval)]
+[MDReplicated(MDReliability.Reliable, MDReplicatedType.OnChange)]
 [MDReplicatedSetting(MDReplicator.Settings.ReplicatedMemberType, nameof(MDClockedReplicatedMember))]
 protected Vector2 NetworkedVector2;
 ```
@@ -68,10 +68,8 @@ public class Player : KinematicBody2D
 
 protected void OnPositionChanged()
 {
-    if (!IsLocalPlayer)
-    {
-        Position = NetworkedPosition;
-    }
+    // This will only be triggered on remote clients, no need to check if we are on a remote client
+    Position = NetworkedPosition;
 }
 
 public override void _PhysicsProcess(float delta)
