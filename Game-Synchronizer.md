@@ -31,6 +31,26 @@ Intended to be used to update UI with player synchronization progress.
 * **PeerId** - The ID of the peer this status update is for.
 * **ProgressPercentage** - The synchronization progress as a percentage value from 0 to 1.
 
+### Example
+If you want to do something when the player completes synching you can subscribe to this event and do something like this
+```csharp
+protected bool AlreadySynched = false;
+protected void SynchStatusUpdate(int PeerId, float ProgressPercentage)
+{
+    if (AlreadySynched)
+    {
+       return;
+    }
+
+    // Float compares are annoying
+    if (PeerId == MDStatics.GetPeerId() && ProgressPercentage >= 0.99f)
+    {
+        // Do your stuff here
+        AlreadySynched = true;
+    }
+}
+```
+
 ## OnPlayerPingUpdatedEvent(int PeerId, int Ping)
 Sent every time we calculate a new estimated ping for a given peer. Used by the [GameClock](/DoubleDeez/MDFramework/wiki/GameClock) to automatically adjust ticks based on player ping.
 
