@@ -1,4 +1,5 @@
 Welcome to the MDFramework wiki!
+Check out our [Discord](https://discord.gg/UH49eHK) for additional help and discussion.
 
 # Basics
 * Begin customization functionality with [MDGameInstance](https://github.com/DoubleDeez/MDFramework/wiki/Game-Instance).
