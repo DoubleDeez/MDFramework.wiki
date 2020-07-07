@@ -9,6 +9,7 @@ Check out our [Discord](https://discord.gg/UH49eHK) for additional help and disc
 * Parse command line arguments with [this static class](https://github.com/DoubleDeez/MDFramework/wiki/Parsing-Command-Line-Arguments).
 * Add commands to the built-in [command console](https://github.com/DoubleDeez/MDFramework/wiki/Command-Console).
 * Initialize your Node member variables without calling `GetNode()` with [Node Binding](https://github.com/DoubleDeez/MDFramework/wiki/Node-Binding).
+* Measure running time of your code with this very simple [profiler](https://github.com/DoubleDeez/MDFramework/wiki/Performance-Profiling).
 
 # Networking
 * The heart of the multiplayer part of the framework is the [Game Session](https://github.com/DoubleDeez/MDFramework/wiki/Game-Session).
