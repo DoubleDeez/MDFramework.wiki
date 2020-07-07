@@ -1,5 +1,6 @@
 Welcome to the MDFramework wiki!
 Check out our [Discord](https://discord.gg/UH49eHK) for additional help and discussion.
+[This repo](https://github.com/DoubleDeez/MDFramework-Examples) has a project with various examples on using the framework.
 
 # Basics
 * Begin customization functionality with [MDGameInstance](https://github.com/DoubleDeez/MDFramework/wiki/Game-Instance).
