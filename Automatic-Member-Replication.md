@@ -19,7 +19,7 @@ If set to true the member will be replicated even if the game is paused.
 ```csharp
 // This value will be replicated if it changes even if the game is paused
 [MDReplicated]
-[MDReplicatedSetting(MDReplicator.Settings.ProcessWhilePaused, false)]
+[MDReplicatedSetting(MDReplicator.Settings.ProcessWhilePaused, true)]
 protected int SomeValue;
 ```
 
