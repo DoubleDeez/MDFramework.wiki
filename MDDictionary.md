@@ -1,0 +1,1 @@
+Dictionaries are not yet supported, it will be implemented in the scope of [this issue](https://github.com/DoubleDeez/MDFramework/issues/23)
