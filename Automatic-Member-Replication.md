@@ -1,3 +1,4 @@
+# Automatic Member Replication
 Thanks to C#'s reflection, [MDReplicated](/DoubleDeez/MDFramework/wiki/MDReplicatedAttribute) is able to detect if a value has changed and call `Rset` for you automatically.
 
 To use it, mark your Node's field or property with the `[MDReplicated]` attribute. You can also set one of Godot's RPCModes (Master, Puppet, Remote, etc), but if you don't `MDReplicator` will automatically set it to `Puppet` for you.
@@ -8,21 +9,85 @@ By default, only the network master for the node will send out updated values, u
 
 When a new player connects, they will receive `[MDReplicated]` values a short time after connect (about 1 second).
 
-If you wish to be notified on the client when a replicated value changes, use a custom property setter:
-```cs
-    float _BarrelRotation = 0;
-    [MDReplicated]
-    float BarrelRotation
-    {
-        get { return _BarrelRotation; }
-        set
-        {
-            _BarrelRotation = value;
-            Barrel.Rotation = value;
-        }
-    }
+# Settings
+
+All `[MDReplicated]` properties can also take multiple `[MDReplicatedSettings]` attributes to configure additional features of the replicated member.
+
+## Process While Paused (MDReplicator.Settings.ProcessWhilePuased)
+If set to true the member will be replicated even if the game is paused.
+
+```csharp
+// This value will be replicated if it changes even if the game is paused
+[MDReplicated]
+[MDReplicatedSetting(MDReplicator.Settings.ProcessWhilePaused, false)]
+protected int SomeValue;
 ```
 
-See the [Automatic Registration](https://github.com/DoubleDeez/MDFramework/wiki/Automatic-Member-Replication) section for information on how these are populated and how you can configure that.
+## Group Name (MDReplicator.Settings.GroupName)
+For settings that are replicated at an interval you can provide a group name. If you do provide a group name it will ensure that these settings are replicated on the same frame. The replicator will by default split replication of members evenly in the frame window that replication is configured for. So if you configure replication every 6 frames all members will be distributed into 6 separate frame groups when replication will happen. If you need members to be replicated on the same frame you can set the frame group.
+```csharp
+// Any member configured with the same group name (even in a different node or script) will be replicated on the same frame.
+[MDReplicated(MDReliability.Unreliable, MDReplicatedType.Interval)]
+[MDReplicatedSetting(MDReplicator.Settings.GroupName, "PlayerPositions")]
+protected Vector2 NetworkedPosition;
+```
 
-**Note:** Changes in Collection types (Array, Dictionary) are currently undetected. You can mark them `[MDReplicated(RepType: MDReplicatedType.JoinInProgress)]` instead and call `Rset` when you make changes. [This issue](https://github.com/DoubleDeez/MDFramework/issues/23) is tracking a solution to this.
+## Replicated Member Type (MDReplicator.Settings.ReplicatedMemberType)
+By default the framework support a few different replicated members, for instance if you got a Vector2 it will automatically become an interpolated Vector2. In some cases this is not desierable in which case you can override what type of replication you want with this setting. You can also introduce your own classes that inherit from **MDReplicatedMember** if you desire custom logic.
+```csharp
+// If we don't want interpolation for Vector2 we can enforce this by choosing what type of MDReplicatedMember to use.
+[MDReplicated(MDReliability.Unreliable, MDReplicatedType.Interval)]
+[MDReplicatedSetting(MDReplicator.Settings.ReplicatedMemberType, typeof(MDReplicatedMember))]
+protected Vector2 NetworkedPosition;
+```
+
+## On Value Changed Event (MDReplicatedMember.Settings.OnValueChangedEvent)
+If set the method with the given name will be called whenever the member is changed. This only works on networked peers, not on the peer that is changing the member value.
+
+```csharp
+// Called every time the position is changed on the client
+[MDReplicated(MDReliability.Unreliable, MDReplicatedType.Interval)]
+[MDReplicatedSetting(MDReplicatedMember.Settings.OnValueChangedEvent, nameof(OnPositionChanged))]
+protected Vector2 NetworkedPosition;
+```
+
+## Converter (MDReplicatedMember.Settings.Converter)
+All replicated members require a converter to function, the converter is used to convert the member into a data format that we can send across the network. By default the framework comes with two converts and it will automatically select the correct converter for you.
+* **MDObjectDataConverter** - The default data converter, supports any default type that godot can replicate across the network with Rpc calls.
+* **MDCustomClassDataConverter** - Converter that can convert any custom class into a format that can be sent across the network.
+* If you want your own custom converter you can implement the converter interface, **IMDDataConverter**, which you can find in the **MDListDataConverters.cs** file.
+
+```csharp
+// Set a custom converter
+[MDReplicated(MDReliability.Unreliable, MDReplicatedType.Interval)]
+[MDReplicatedSetting(MDReplicatedMember.Settings.Converter, nameof(MyCustomConverterClass))]
+protected Vector2 NetworkedPosition;
+```
+
+# Custom Class/Struct Replication
+
+If you want to replicate a custom class or a struct that is possible within the framework, however you need to tag each property you want to replicate with the `[MDReplicated]` attribute. Settings such as **OnValueChangedEvent** is not supported on custom class/struct members.
+
+```csharp
+// A custom class that can be replicated like any other member
+public class PlayerSettings
+{
+    [MDReplicated]
+    public Color PlayerColor { get; set; }
+
+    [MDReplicated]
+    public int PlayerShotCounter { get; set; }
+
+    [MDReplicated]
+    private String PlayerString = "";
+
+    // This string is not tagged with [MDReplicated] so it will not be networked
+    public int NotNetworkedString = "";
+}
+
+// Then you can just use your custom class like a normal replicated value
+// Even with settings like change listener
+[MDReplicated]
+[MDReplicatedSetting(MDReplicatedMember.Settings.OnValueChangedEvent, nameof(PlayerSettingsChanged))]
+protected PlayerSettings NetworkedPlayerSettings { get; set; }
+```
