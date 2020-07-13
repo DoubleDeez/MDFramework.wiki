@@ -1,5 +1,5 @@
 # Automatic Member Replication
-Thanks to C#'s reflection, [MDReplicated](/DoubleDeez/MDFramework/wiki/MDReplicatedAttribute) is able to detect if a value has changed and call `Rset` for you automatically.
+Thanks to C#'s reflection, [MDReplicated](/DoubleDeez/MDFramework/wiki/MDReplicatedAttribute) is able to detect if a value has changed and update other peers over the network automatically.
 
 To use it, mark your Node's field or property with the `[MDReplicated]` attribute. You can also set one of Godot's RPCModes (Master, Puppet, Remote, etc), but if you don't `MDReplicator` will automatically set it to `Puppet` for you.
 
@@ -91,3 +91,8 @@ public class PlayerSettings
 [MDReplicatedSetting(MDReplicatedMember.Settings.OnValueChangedEvent, nameof(PlayerSettingsChanged))]
 protected PlayerSettings NetworkedPlayerSettings { get; set; }
 ```
+
+# Lists & Dictionaries
+
+It is also possible to replicate lists, please see [MDList](https://github.com/DoubleDeez/MDFramework/wiki/MDList) for how to do this.
+For dictionaries check out [MDDictionary](https://github.com/DoubleDeez/MDFramework/wiki/MDDictionary)
