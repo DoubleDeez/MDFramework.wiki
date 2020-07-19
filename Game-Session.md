@@ -28,13 +28,36 @@ bool StartStandalone();
 Those 4 methods are all available as console commands to make it easier for you to start testing.
 
 ## Game Session Events
-There are 5 events that you can hook into for building your game.
+These events are all on `MDGameSession`.
 
-The `OnPlayerJoinedEvent` and `OnPlayerLeftEvent` events will pass in the player's peer Id.
+### OnSessionStartedEvent()
+Triggered when the session begins for any mode (standalone, server, client)
 
-There's also `OnSessionStartedEvent`, `OnSessionFailedEvent`, and `OnSessionEndedEvent` so that you can be notified of the session's state.
+### OnSessionFailedEvent()
+Triggered when the session cannot start for server or client
 
-By default, [UPNP](https://docs.godotengine.org/en/latest/classes/class_upnp.html) is enabled and its status is printed to the log. To disable UPNP, override `bool UseUPNP();` on your GameInstance.
+### OnSessionEndedEvent()
+Triggered when the session ends (disconnects)
+
+### OnPlayerJoinedEvent(int PeerId)
+Triggered on all clients whenever a player joins before initializing the player, including for the local player and existing players when joining in progress
+* **PeerId** - The PeerId of the player that joined
+
+### OnPlayerInitializedEvent(int PeerId)
+Triggered on all clients when a player has completed initialization
+* **PeerId** - The PeerId of the player that completed initialization
+
+### OnPlayerLeftEvent(int PeerId)
+Triggered on all clients when a player leaves, right before the PlayerInfo is destroyed, also fires locally for each player when disconnecting from the server
+* **PeerId** - The PeerId of the player that left
+
+### OnNetworkNodeAdded(Node NetworkedNode)
+Triggered on all clients when a networked node is spawned
+* **NetworkedNode** - The Node that was just spawned
+
+### OnNetworkNodeRemoved(Node NetworkedNode)
+Triggered on all clients right before the node is removed
+* **NetworkedNode** - The Node is about to be removed
 
 ## Player Info
 
@@ -54,3 +77,7 @@ protected override Type GetPlayerInfoType()
 ```
 
 On your custom player info class, override `PerformFullSync()` to do any sync-ing that needs to happen when a new player joins.
+
+## UPNP
+By default, [UPNP](https://docs.godotengine.org/en/latest/classes/class_upnp.html) is disabled.
+To enabled UPNP, change `UseUPNP` in your config.
