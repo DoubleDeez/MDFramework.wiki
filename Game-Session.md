@@ -62,21 +62,19 @@ Triggered on all clients right before the node is removed
 ## Player Info
 
 The `MDPlayerInfo` class is the location for you to store all the information specific to a player.
-A player info instance is create for each player on each player's game, and the corresponding player is set as the network master for their player info node.
+A player info instance is created for each player on each player's game.
 
 The player info is meant to be extended.
 
-To do this, you must override the Game Instance class to specify your player info class, just change the autoload path to point to your extended game instance class. (See step 3 of [Installation](https://github.com/DoubleDeez/MDFramework#installation))
-
-Then override `GetPlayerInfoType()` on your Game Instance and return the type of your player info:
-```csharp
-protected override Type GetPlayerInfoType()
-{
-    return typeof(MyPlayerInfo);
-}
+To do this, you must set the PlayerInfo type in your config file, it should match the C# class name (with namespace):
+```ini
+[GameInstance]
+PlayerInfoType="MyPlayerInfo"
 ```
+Then in your `MyPlayerInfo` class, override `void OnServerRequestedInitialization()`.
+In `MDPlayerInfo` you can see it sends a player name to the server.
 
-On your custom player info class, override `PerformFullSync()` to do any sync-ing that needs to happen when a new player joins.
+Then once initialization is complete, call `MarkPlayerInitializationCompleted()` which will notify the session that the player info is initialized and ready to be used.
 
 ## UPNP
 By default, [UPNP](https://docs.godotengine.org/en/latest/classes/class_upnp.html) is disabled.
