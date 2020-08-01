@@ -64,6 +64,15 @@ All replicated members require a converter to function, the converter is used to
 protected Vector2 NetworkedPosition;
 ```
 
+## Interpolation (MDReplicator.Settings.Interpolate)
+By default `float`, `Vector2` and `Vector3` values marked with `[MDReplicated]` will automatically interpolate to their new values when they received an update. You can disable this behaviour for a specific member by setting the `MDReplicator.Settings.Interpolate` setting to `false`.
+
+```cs
+[MDReplicated]
+[MDReplicatedSetting(MDReplicator.Settings.Interpolate, false)]
+private float FacingDirection = 1f;
+```
+
 # Custom Class/Struct Replication
 
 If you want to replicate a custom class or a struct that is possible within the framework, however you need to tag each property you want to replicate with the `[MDReplicated]` attribute. Settings such as **OnValueChangedEvent** is not supported on custom class/struct members.
